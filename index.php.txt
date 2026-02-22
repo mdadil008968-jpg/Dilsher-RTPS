@@ -1,0 +1,28 @@
+<?php
+$conn = mysqli_connect("sqlXXX.infinityfree.com","username","password","dbname");
+
+if(isset($_POST['submit'])){
+$fullname=$_POST['fullname'];
+$service=$_POST['service'];
+
+mysqli_query($conn,"INSERT INTO applications(fullname,service) VALUES('$fullname','$service')");
+echo "Application Submitted!";
+}
+?>
+
+<h2>Apply Certificate</h2>
+<form method="POST">
+<input type="text" name="fullname" placeholder="Full Name" required><br><br>
+
+<select name="service">
+<option>Income Certificate</option>
+<option>Caste Certificate</option>
+<option>Residence Certificate</option>
+</select><br><br>
+
+<button type="submit" name="submit">Apply</button>
+</form>
+
+<br>
+<a href="status.php">Check Status</a> |
+<a href="login.php">Admin Login</a>
